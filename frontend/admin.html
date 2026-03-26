@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>Company Admin</h2>
+
+<a onclick="show('dashboard')">Dashboard</a>
+<a onclick="show('employees')">Employees</a>
+<a onclick="show('tasks')">Tasks</a>
+<a onclick="show('attendance')">Attendance</a>
+
+<button onclick="logout()">Logout</button>
+
+</div>
+
+<!-- MAIN AREA -->
+
+<div class="main">
+
+<div class="header">
+<h1>Admin Dashboard</h1>
+</div>
+
+<!-- DASHBOARD -->
+
+<div id="dashboard">
+
+<!-- CARDS -->
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Employees</h3>
+<p id="empCount">0</p>
+</div>
+
+<div class="card">
+<h3>Total Tasks</h3>
+<p id="taskCount">0</p>
+</div>
+
+<div class="card">
+<h3>Completed Tasks</h3>
+<p id="completeCount">0</p>
+</div>
+
+<div class="card">
+<h3>Today's Attendance</h3>
+<p id="attCount">0</p>
+</div>
+
+</div>
+
+
+<!-- ANALYTICS SECTION -->
+
+<div class="analytics">
+
+<div class="chartBox">
+
+<h3>Task Status Distribution</h3>
+<canvas id="taskChart"></canvas>
+
+</div>
+
+<div class="chartBox">
+
+<h3>Employee Work Hours</h3>
+<canvas id="hoursChart"></canvas>
+
+</div>
+
+</div>
+
+
+<!-- ACTIVE EMPLOYEES -->
+
+<div class="tableBox">
+
+<h2>Currently Working</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>Name</th>
+<th>Clock In</th>
+</tr>
+</thead>
+
+<tbody id="activeEmployees"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- EMPLOYEES -->
+
+<div id="employees" style="display:none">
+
+<div class="formBox">
+
+<h2>Create Employee</h2>
+
+<input id="empName" placeholder="Name">
+<input id="empUsername" placeholder="Username">
+<input id="empPassword" placeholder="Password">
+
+<button onclick="createEmployee()">Create Employee</button>
+
+</div>
+
+
+<div class="tableBox">
+
+<h2>Employee List</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Username</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="employeeTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+
+<!-- TASKS -->
+
+<div id="tasks" style="display:none">
+
+<div class="formBox">
+
+<h2>Assign Task</h2>
+
+<input id="taskTitle" placeholder="Task">
+
+<select id="taskEmployee"></select>
+
+<select id="taskPriority">
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+</select>
+
+<button onclick="createTask()">Assign Task</button>
+
+</div>
+
+
+<div class="kanbanBoard">
+
+<h2>Task Board</h2>
+
+<div class="kanban">
+
+<div class="kanbanColumn">
+
+<h3>Pending</h3>
+
+<div id="pendingTasks"></div>
+
+</div>
+
+<div class="kanbanColumn">
+
+<h3>Ongoing</h3>
+
+<div id="ongoingTasks"></div>
+
+</div>
+
+<div class="kanbanColumn">
+
+<h3>Completed</h3>
+
+<div id="completedTasks"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ATTENDANCE -->
+
+<div id="attendance" style="display:none">
+
+<div class="tableBox">
+
+<h2>Attendance Report</h2>
+
+<button onclick="exportCSV()">Export CSV</button>
+
+<table>
+
+<thead>
+<tr>
+<th>User</th>
+<th>Date</th>
+<th>Clock In</th>
+<th>Clock Out</th>
+<th>Hours</th>
+</tr>
+</thead>
+
+<tbody id="attendanceTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="js/admin.js"></script>
+
+</body>
+
+</html>

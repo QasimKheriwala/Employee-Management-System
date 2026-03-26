@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Employee Dashboard</title>
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="sidebar">
+
+<h2>Employee</h2>
+
+<a onclick="showSection('tasks')">Tasks</a>
+<a onclick="showSection('attendance')">Attendance</a>
+
+<button onclick="logout()">Logout</button>
+
+</div>
+
+<div class="main">
+
+<h1>Employee Dashboard</h1>
+
+<!-- TASK SECTION -->
+
+<div id="tasksSection">
+
+<h2>My Tasks</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>Task</th>
+<th>Status</th>
+<th>Update</th>
+</tr>
+</thead>
+
+<tbody id="taskTable"></tbody>
+
+</table>
+
+</div>
+
+<!-- ATTENDANCE SECTION -->
+
+<div id="attendanceSection" style="display:none">
+
+<h2>Attendance</h2>
+
+<button onclick="clockIn()">Clock In</button>
+<button onclick="clockOut()">Clock Out</button>
+
+<h3>Attendance History</h3>
+
+<table>
+
+<thead>
+<tr>
+<th>Date</th>
+<th>Clock In</th>
+<th>Clock Out</th>
+<th>Hours</th>
+</tr>
+</thead>
+
+<tbody id="myAttendance"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="js/employee.js"></script>
+
+</body>
+</html>
